@@ -68,6 +68,8 @@ func (c *Config) GetArgs(bundle types.ModelBundle, socket string, mode inference
 	// Add context size from model config or backend config
 	args = append(args, "--ctx-size", strconv.FormatUint(GetContextSize(bundle.RuntimeConfig(), config), 10))
 
+	args = append(args, "--no-mmap")
+
 	// Add arguments from backend config
 	if config != nil {
 		args = append(args, config.RuntimeFlags...)
